@@ -51,7 +51,7 @@ class ThumbcacheFile:
             )
 
         if tmp_header.Version <= ThumbnailType.WINDOWS_7:
-            return c_thumbcache.CACHE_HEADER_VISTA(tmp_header.dumps())
+            return c_thumbcache.CACHE_HEADER_VISTA(bytes(tmp_header))
         return tmp_header
 
     @property
