@@ -47,7 +47,7 @@ def test_thumbcache_file_failed() -> None:
 def test_unknown_thumbnail_type() -> None:
     header = c_thumbcache.CACHE_HEADER(Signature=b"CMMM", Version=0xDEADBEEF)
     with pytest.raises(UnknownThumbnailTypeError):
-        _ = ThumbcacheFile(header.dumps()).version
+        _ = ThumbcacheFile(bytes(header)).version
 
 
 @pytest.mark.parametrize(
